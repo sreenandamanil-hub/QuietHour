@@ -13,7 +13,11 @@ from google import genai
 from google.genai import types
 
 app = Flask(__name__)
-DB_PATH = Path(__file__).parent / 'studyflow.db'
+
+DATA_DIR = Path(os.getenv('DATA_DIR', str(Path(__file__).parent)))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+DB_PATH = DATA_DIR / 'studyflow.db'
 
 
 def get_db():
