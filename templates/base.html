@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426"><title>{% block title %}StudyFlow AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/"><span class="brand-mark"><i class="icon icon-book"></i></span><span>studyflow<span class="brand-ai">AI</span></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav-list">
+      <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/"><span class="icon icon-grid"></span>Dashboard</a>
+      <a class="nav-link {% if request.path == '/timetable' %}active{% endif %}" href="/timetable"><span class="icon icon-calendar"></span>My timetable</a>
+      <a class="nav-link {% if request.path == '/create' %}active{% endif %}" href="/create"><span class="icon icon-plus"></span>Create study plan</a>
+      <a class="nav-link {% if request.path == '/focus' %}active{% endif %}" href="/focus"><span class="icon icon-timer"></span>Focus mode</a>
+      <a class="nav-link {% if request.path == '/revision' %}active{% endif %}" href="/revision"><span class="icon icon-book-open"></span>Revision centre</a>
+    </nav>
+    <div class="nav-label nav-label-spaced">INSIGHTS</div>
+    <nav class="nav-list"><a class="nav-link {% if request.path == '/analytics' %}active{% endif %}" href="/analytics"><span class="icon icon-chart"></span>Analytics</a></nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-tip"><span class="tip-spark">✦</span><strong>Small steps add up.</strong><p>Consistency beats cramming. Keep showing up.</p></div>
+      <button class="nav-link settings-button" id="settingsButton"><span class="icon icon-settings"></span>Settings <span class="chevron">⌄</span></button>
+      <div class="settings-menu" id="settingsMenu">
+        <a href="#about" id="aboutOpen"><span class="icon icon-info"></span>About StudyFlow</a>
+        <a href="#goal" id="goalSettingsOpen"><span class="icon icon-sliders"></span>Study Goal</a>
+      </div>
+      <div class="profile-row">
+        <div class="avatar" id="sidebarUserInitial">S</div>
+        <div><strong id="sidebarUserName">Student 🪄</strong><small>Your study space</small></div>
+        <span class="profile-dots">•••</span>
+      </div>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <strong>{% block crumb %}Dashboard{% endblock %}</strong></div>
+      <div class="top-actions">
+        <span class="today-date" id="todayDate"></span>
+        <button class="icon-button" title="Notifications">♧<span class="notification-dot"></span></button>
+        <div class="avatar avatar-small" id="topUserInitial">S</div>
+      </div>
+    </header>
+    <div class="page-content">{% block content %}{% endblock %}</div>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="aboutModal">
+  <section class="modal about-modal">
+    <button class="modal-close" data-close="aboutModal">×</button>
+    <div class="modal-eyebrow">A LITTLE ABOUT THIS PROJECT</div>
+    <h2>About <span>StudyFlow AI</span></h2>
+    <div class="about-project">
+      <div class="about-icon">✦</div>
+      <div>
+        <h3>Project</h3>
+        <p>StudyFlow AI is a web-based intelligent student timetable planner developed using HTML, CSS, JavaScript and Python Flask. It helps students organize subjects, chapters and study sessions by generating personalized timetables based on difficulty, available time and priorities. The project includes customizable study breaks, automatic rescheduling, progress tracking and revision planning. AI tools were also used for learning, ideas, coding assistance and improving the project.</p>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div><h3>By</h3><strong>Sreenanda M Anil</strong><p>☎ 9447429410</p><p>✉ sreenandamanil@gmail.com</p></div>
+      <div><h3>Education</h3><p>Government High School, Adimaly</p><p>SNDP HSS, Adimaly</p><p>SAS SNDP Yogam College, Konni</p></div>
+      <div class="about-location"><h3>Location</h3><p>⌖ Idukki District, Kerala – 685561</p></div>
+    </div>
+    <div class="modal-footer">STUDYFLOW AI <span>·</span> STUDENT PROJECT</div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="goalSettingsModal">
+  <section class="modal about-modal">
+    <button class="modal-close" data-close="goalSettingsModal">×</button>
+    <div class="modal-eyebrow">SETTINGS</div>
+    <h2>Study <span>Goal</span></h2>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:16px;">
+      <label style="display:flex;flex-direction:column;gap:6px;">
+        <span>Your Name</span>
+        <input type="text" id="settingUserName" placeholder="Enter your name" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);color:inherit;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;">
+        <span>Daily Study Target (hours)</span>
+        <input type="number" id="settingDailyGoal" min="1" max="24" step="0.5" placeholder="4" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);color:inherit;">
+      </label>
+      <button type="button" id="saveGoalSettings" class="button button-primary" style="align-self:flex-start;">
+        Save changes
+      </button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · StudyFlow AI{% endblock %}
+
+{% block content %}
+<section class="welcome-row">
+  <div>
+    <div class="eyebrow" id="heroDayName">SUNDAY, YOUR DAY YOUR PACE</div>
+    <h1>Good morning, <span>Student</span> <span class="wave">✦</span></h1>
+    <p class="muted">A little progress each day adds up to big results.</p>
+  </div>
+  <a class="button button-primary" href="/create"><span>＋</span> Create study plan</a>
+</section>
+
+<section class="hero-card">
+  <div class="hero-content">
+    <div class="hero-tag"><span class="sparkle">✦</span> YOUR PERSONAL STUDY COMPANION</div>
+    <h2>Make today<br>count.</h2>
+    <p>Stay focused, follow your rhythm, and turn your goals into progress.</p>
+    <a href="/create" class="hero-link">Plan my study day <span>→</span></a>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="book-stack">
+      <div class="book book-back"></div>
+      <div class="book book-mid"></div>
+      <div class="book book-front"><span>FOCUS</span><b>✦</b></div>
+    </div>
+    <div class="floating-note note-one">✦ Stay curious</div>
+    <div class="floating-note note-two">25 <small>MIN FOCUS</small></div>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <div class="stat-top">
+      <span class="stat-icon blue">◷</span>
+      <span class="stat-caption">TODAY</span>
+    </div>
+    <div class="stat-value" id="studyHours">0h 00m</div>
+    <div class="stat-label">Study time completed</div>
+    <div class="stat-foot"><span class="tiny-dot blue-dot"></span> Your focused time adds up</div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-top">
+      <span class="stat-icon green">✓</span>
+      <span class="stat-caption">TASKS</span>
+    </div>
+    <div class="stat-value" id="completedCount">0 <small>/ 0</small></div>
+    <div class="stat-label">Sessions completed</div>
+    <div class="stat-foot"><span class="tiny-dot green-dot"></span> Keep your momentum</div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-top">
+      <span class="stat-icon violet">◎</span>
+      <span class="stat-caption">YOUR GOAL</span>
+    </div>
+    <div class="stat-value"><span id="dailyGoalHours">4</span><span class="unit"> hrs</span></div>
+    <div class="stat-label">Daily study target</div>
+    <div class="stat-foot"><span class="tiny-dot violet-dot"></span> You can change this in settings</div>
+  </article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel timetable-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">YOUR PLAN</div>
+        <h3>Today's timetable</h3>
+      </div>
+      <a class="text-link" href="/timetable">View full timetable <span>→</span></a>
+    </div>
+    <div id="dashboardSchedule" class="schedule-list">
+      <div class="empty-state">
+        <div class="empty-icon">▦</div>
+        <strong>Your day is a blank page.</strong>
+        <p>Create a study plan to see your sessions here.</p>
+        <a href="/create" class="button button-secondary">Create my first plan</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="panel progress-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">A QUICK LOOK</div>
+        <h3>Today's progress</h3>
+      </div>
+    </div>
+    <div class="progress-ring-wrap">
+      <div class="progress-ring" id="progressRing">
+        <div class="ring-inner">
+          <strong id="progressPercent">0%</strong>
+          <small>completed</small>
+        </div>
+      </div>
+    </div>
+    <div class="progress-summary" id="progressSummary">
+      <strong>You're just getting started.</strong>
+      <p>Complete a session to build your progress.</p>
+    </div>
+    <div class="mini-legend">
+      <span><i class="legend-dot done"></i>Completed</span>
+      <span><i class="legend-dot remaining"></i>Remaining</span>
+    </div>
+  </article>
+</section>
+
+<section class="bottom-grid">
+  <article class="panel quick-panel">
+    <div class="panel-heading">
+      <div>
+        <div class="eyebrow">QUICK ACCESS</div>
+        <h3>Make it happen</h3>
+      </div>
+    </div>
+    <div class="quick-actions">
+      <a href="/focus" class="quick-action">
+        <span class="quick-icon focus">◷</span>
+        <span>
+          <strong>Start focus mode</strong>
+          <small>One task at a time</small>
+        </span>
+        <b>→</b>
+      </a>
+      <a href="/revision" class="quick-action">
+        <span class="quick-icon revise">↻</span>
+        <span>
+          <strong>Review your topics</strong>
+          <small>Keep what you learn fresh</small>
+        </span>
+        <b>→</b>
+      </a>
+    </div>
+  </article>
+<article class="quote-card">
+  <div class="quote-mark">“</div>
+  <p>Education is the best friend. An educated person is respected everywhere.</p>
+  <span class="quote-author">— CHANAKYA</span>
+  <div class="quote-spark">✦</div>
+</article>
+  
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
